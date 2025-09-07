@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access Blocked - CyberSafe India</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+    
+    .container {
+      text-align: center;
+      max-width: 500px;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1.5rem;
+      background: rgba(239, 68, 68, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+    
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    
+    .subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+    
+    .warning {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .warning-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .warning-text {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+    
+    .actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    .footer {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+    
+    .footer a {
+      color: white;
+      text-decoration: underline;
+    }
+    
+    .footer a:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">🛡️</div>
+    <h1>Access Blocked</h1>
+    <p class="subtitle">CyberSafe India has detected a potential threat</p>
+    
+    <div class="warning">
+      <div class="warning-title">⚠️ Security Warning</div>
+      <div class="warning-text">
+        This website has been identified as potentially malicious or suspicious. 
+        For your safety, access has been blocked. If you believe this is an error, 
+        you can report it to our security team.
+      </div>
+    </div>
+    
+    <div class="actions">
+      <button class="btn btn-primary" onclick="goBack()">Go Back</button>
+      <a href="https://cybersafe-india.vercel.app/dashboard" class="btn btn-secondary" target="_blank">View Dashboard</a>
+      <a href="https://cybersafe-india.vercel.app/report" class="btn btn-secondary" target="_blank">Report Issue</a>
+    </div>
+    
+    <div class="footer">
+      <p>Protected by <a href="https://cybersafe-india.vercel.app" target="_blank">CyberSafe India</a></p>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.close();
+      }
+    }
+    
+    // Get URL parameter for more specific warning
+    const urlParams = new URLSearchParams(window.location.search);
+    const reason = urlParams.get('reason');
+    const url = urlParams.get('url');
+    
+    if (reason) {
+      const warningText = document.querySelector('.warning-text');
+      if (reason === 'malicious') {
+        warningText.textContent = 'This website has been confirmed as malicious and contains threats that could harm your device or steal your personal information.';
+      } else if (reason === 'suspicious') {
+        warningText.textContent = 'This website exhibits suspicious behavior patterns that may indicate potential security risks.';
+      } else if (reason === 'phishing') {
+        warningText.textContent = 'This website appears to be a phishing site designed to steal your login credentials or personal information.';
+      }
+    }
+    
+    if (url) {
+      const warningTitle = document.querySelector('.warning-title');
+      warningTitle.textContent = `⚠️ Security Warning - ${url}`;
+    }
+  </script>
+</body>
+</html>

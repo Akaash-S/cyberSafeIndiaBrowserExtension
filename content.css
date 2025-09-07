@@ -1,0 +1,173 @@
+/* CyberSafe India Extension - Content Script Styles */
+
+/* --- Base Indicator Styles --- */
+.cybersafe-indicator {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  background-color: #1a202c; /* Dark background */
+  color: #e2e8f0; /* Light text */
+  border: 1px solid #4a5568; /* Darker border */
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  max-width: 320px;
+  display: flex;
+  align-items: center;
+  animation: slideInRight 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+/* --- Status Variants --- */
+.cybersafe-indicator.safe {
+  background-color: #1a3633;
+  border-left: 4px solid #34d399; /* Emerald-400 */
+}
+
+.cybersafe-indicator.suspicious {
+  background-color: #422c1b;
+  border-left: 4px solid #fbbF24; /* Amber-400 */
+}
+
+.cybersafe-indicator.malicious {
+  background-color: #451a1a;
+  border-left: 4px solid #f87171; /* Red-400 */
+}
+
+/* --- Indicator Content --- */
+.cybersafe-indicator .icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.cybersafe-indicator .text-content {
+  flex-grow: 1;
+}
+
+.cybersafe-indicator .title {
+  font-weight: 600;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.cybersafe-indicator .details {
+  font-size: 13px;
+  color: #a0aec0; /* Gray-400 */
+  margin-top: 2px;
+}
+
+.cybersafe-indicator .close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #718096; /* Gray-500 */
+  padding: 4px;
+  border-radius: 4px;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.cybersafe-indicator .close:hover {
+  color: #e2e8f0; /* Gray-200 */
+  background-color: #2d3748; /* Gray-700 */
+}
+
+/* --- Full-page Block --- */
+.cybersafe-blocked-page {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background-color: #1a202c;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.cybersafe-blocked-page .content {
+  max-width: 600px;
+  padding: 40px;
+}
+
+.cybersafe-blocked-page .icon {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.cybersafe-blocked-page h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #f87171; /* Red-400 */
+  margin-bottom: 12px;
+}
+
+.cybersafe-blocked-page p {
+  font-size: 18px;
+  color: #a0aec0; /* Gray-400 */
+  margin-bottom: 30px;
+}
+
+.cybersafe-blocked-page .buttons button {
+  background: none;
+  border: 1px solid #4a5568;
+  color: #e2e8f0;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 0 10px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.cybersafe-blocked-page .buttons button:hover {
+  background-color: #2d3748;
+  border-color: #718096;
+}
+
+.cybersafe-blocked-page .buttons .proceed-btn {
+  border-color: #f87171;
+  color: #f87171;
+}
+
+.cybersafe-blocked-page .buttons .proceed-btn:hover {
+  background-color: #451a1a;
+  color: white;
+}
+
+/* --- Animations --- */
+@keyframes slideInRight {
+  from {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* --- Link Indicators (Optional) --- */
+.cybersafe-suspicious-link {
+  border-bottom: 2px dotted #fbbF24 !important;
+}
+
+.cybersafe-malicious-link {
+  border-bottom: 2px dotted #f87171 !important;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 768px) {
+  .cybersafe-indicator {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    max-width: none;
+  }
+}
